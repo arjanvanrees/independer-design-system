@@ -1,6 +1,10 @@
 # Changelog
 
 
+## v1.7.15
+
+[compare changes](https://github.com/arjanvanrees/independer-design-system/compare/v1.7.14...v1.7.15)
+
 ## v1.7.14
 
 [compare changes](https://github.com/arjanvanrees/independer-design-system/compare/v1.7.13...v1.7.14)
