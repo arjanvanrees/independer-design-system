@@ -4,23 +4,24 @@
     class="card w-full shrink-0 grow-0 mb-4 p-4 bg-white rounded-xl tablet:p-6 transition-all shadow-raised scroll-mt-6"
     :class="classesCard"
   >
-    <header
+    <legend
       v-if="title"
-      class="flex items-start border-b-grey-light"
+      class="float-left flex w-full items-start border-b-grey-light"
       :class="classesHeader"
     >
-      <div
+      <span
         v-if="step"
+        aria-hidden="true"
         class="hexagon w-7 h-7 tablet:w-8 tablet:h-8 mr-2 tablet:mr-4 z-10"
         :class="classesHexagon"
       />
 
-      <h3
-        class="transition-all"
+      <span
+        class="h3 transition-all"
         :class="classesTitle"
       >
         {{ title }}
-      </h3>
+      </span>
 
       <button
         v-if="section.state === 'saved' || section.state === 'paused'"
@@ -29,9 +30,9 @@
       >
         <Icon name="eva:edit-outline" />
       </button>
-    </header>
+    </legend>
 
-    <div class="desktop:mx-12">
+    <div class="clear-both desktop:mx-12">
       <Collapse
         :when="section.state === 'saved' || section.state === 'paused'"
         class="v-collapse"
