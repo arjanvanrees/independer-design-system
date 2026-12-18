@@ -109,7 +109,7 @@
                 advice
                 advice-label="Snelst"
               />
-  
+
               <IndFormRadio
                 id="contact-phone"
                 v-model="form.contact"
@@ -118,7 +118,7 @@
                 value="phone"
               />
             </IndFormRow>
-            
+
             <IndFormRow>
               <IndFormCheckbox
                 id="newsletter"
