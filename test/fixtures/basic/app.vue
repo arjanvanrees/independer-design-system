@@ -1,6 +1,18 @@
 <template>
   <div>basic</div>
 
+  <IndFormInput
+    name="usage"
+    label="Electricity usage"
+    suffix="kWh per jaar"
+    :model-value="2400"
+  />
+  <IndFormInput
+    name="plain-input"
+    label="Plain input"
+    model-value="Unchanged"
+  />
+
   <IndFormCheckboxGroup
     v-model="products"
     name="products"

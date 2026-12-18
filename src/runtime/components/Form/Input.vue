@@ -16,29 +16,43 @@
         class="absolute ml-3 mt-3"
       />
 
-      <Icon
-        v-if="trailingIcon"
-        :name="trailingIcon"
-        class="absolute right-0 mr-3 mt-3 text-purple"
-      />
-
       <div
-        v-if="steps"
-        class="flex gap-2 absolute right-0 mr-3 mt-3"
+        v-if="suffix || trailingIcon || steps"
+        ref="trailingRef"
+        class="pointer-events-none absolute right-3 inset-y-0 flex items-center gap-2"
       >
-        <button
-          class="text-purple hover:text-purple-dark"
-          @click.prevent="stepDown"
+        <span
+          v-if="suffix"
+          :id="suffixId"
+          class="pointer-events-none whitespace-nowrap text-sm text-grey-dark"
         >
-          <Icon name="eva:minus-circle-outline" />
-        </button>
+          {{ suffix }}
+        </span>
 
-        <button
-          class="text-purple hover:text-purple-dark"
-          @click.prevent="stepUp"
+        <Icon
+          v-if="trailingIcon"
+          :name="trailingIcon"
+          class="text-purple"
+        />
+
+        <div
+          v-if="steps"
+          class="pointer-events-auto flex gap-2"
         >
-          <Icon name="eva:plus-circle-outline" />
-        </button>
+          <button
+            class="text-purple hover:text-purple-dark"
+            @click.prevent="stepDown"
+          >
+            <Icon name="eva:minus-circle-outline" />
+          </button>
+
+          <button
+            class="text-purple hover:text-purple-dark"
+            @click.prevent="stepUp"
+          >
+            <Icon name="eva:plus-circle-outline" />
+          </button>
+        </div>
       </div>
 
       <input
@@ -64,6 +78,8 @@
           disabled:cursor-not-allowed
         "
         :class="{ 'border-red-800': error, 'pl-10': leadingIcon, 'pr-12': trailingIcon, 'pr-20': steps }"
+        :style="suffix ? { paddingRight: `calc(${trailingWidth}px + 1.5rem)` } : undefined"
+        :aria-describedby="suffix ? suffixId : undefined"
         :type="type"
         :name="name"
         :value="modelValue"
@@ -96,6 +112,12 @@
 
 <script setup>
 import { vMaska } from 'maska/vue'
+import { ref, useId } from 'vue'
+import { useElementSize } from '@vueuse/core'
+
+const trailingRef = ref(null)
+const { width: trailingWidth } = useElementSize(trailingRef)
+const suffixId = `${useId()}-suffix`
 
 const emit = defineEmits(['update:modelValue', 'input', 'blur', 'focus', 'step-up', 'step-down'])
 
@@ -114,6 +136,7 @@ defineProps({
   autocomplete: String,
   leadingIcon: String,
   trailingIcon: String,
+  suffix: String,
   disabled: Boolean,
   steps: Boolean,
   description: String,

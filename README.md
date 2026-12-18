@@ -189,6 +189,26 @@ const productsError = ref('')
 </script>
 ```
 
+## Input suffixes
+
+Use `suffix` to display a unit or other text inside the right side of an input.
+The suffix is announced as an accessible description and is not included in the
+model value. Its width is reserved automatically, including when combined with
+`trailing-icon` or `steps`.
+
+```vue
+<IndFormInput
+  v-model="electricityUsage"
+  name="electricity-usage"
+  label="Wat is je stroomverbruik?"
+  leading-icon="eva:flash-outline"
+  suffix="kWh per jaar"
+  type="number"
+  inputmode="numeric"
+  min="0"
+/>
+```
+
 ## Searchable combobox
 
 ```vue

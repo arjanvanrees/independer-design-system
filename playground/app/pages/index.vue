@@ -64,6 +64,19 @@
             </IndFormRow>
 
             <IndFormRow>
+              <IndFormInput
+                v-model="form.electricityUsage"
+                name="electricity-usage"
+                label="Wat is je stroomverbruik?"
+                leading-icon="eva:flash-outline"
+                suffix="kWh per jaar"
+                type="number"
+                inputmode="numeric"
+                min="0"
+              />
+            </IndFormRow>
+
+            <IndFormRow>
               <IndFormCombobox
                 v-model="form.supplier"
                 name="supplier"
@@ -230,6 +243,7 @@ defineOptions({
 })
 
 const form = reactive({
+  electricityUsage: '',
   firstName: '',
   lastName: '',
   product: '',
