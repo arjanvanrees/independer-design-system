@@ -26,6 +26,7 @@
     >
       <slot />
     </div>
+    
     <p
       v-if="error"
       :id="`${groupId}-error`"

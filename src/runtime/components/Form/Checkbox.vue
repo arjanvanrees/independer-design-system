@@ -1,6 +1,7 @@
 <template>
   <label
-    class="checkbox group flex gap-2 py-3 cursor-pointer"
+    class="checkbox group flex gap-2 py-3"
+    :class="disabled ? 'cursor-not-allowed' : 'cursor-pointer'"
     :for="id"
   >
     <input
@@ -82,13 +83,13 @@ defineProps({
         transition-all
         ease-out
         bg-white
-        hover:border-grey-dark
-        group-hover:border-grey-dark
+        peer-enabled:hover:border-grey-dark
+        group-hover:peer-enabled:border-grey-dark
         peer-focus:border-green peer-focus:ring-4
         ring-green/40
         peer-checked:border-green
-        peer-checked:hover:border-green-dark
-        group-hover:peer-checked:border-green-dark
+        peer-enabled:peer-checked:hover:border-green-dark
+        group-hover:peer-enabled:peer-checked:border-green-dark
         peer-checked:after:absolute
         peer-checked:after:content-['']
         peer-checked:after:w-3
@@ -97,11 +98,11 @@ defineProps({
         peer-checked:after:ml-[0.3125rem]
         peer-disabled:bg-grey-light
         peer-disabled:border-grey
-        peer-disabled:hover:border-grey
+        peer-disabled:after:bg-grey
 }
 
 .checkbox-icon::after {
-  background: url('../../assets/images/checkbox.svg') no-repeat center center;
-  background-size: contain;
+  mask: url('../../assets/images/checkbox.svg') no-repeat center / contain;
+  @apply bg-green;
 }
 </style>

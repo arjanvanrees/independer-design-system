@@ -1,7 +1,11 @@
 <template>
   <label
-    class="radio group flex flex-col p-4 cursor-pointer bg-white border border-grey-light rounded-lg transition-all"
-    :class="{ '!border-green ring-1 ring-green': value === modelValue }"
+    class="radio group flex flex-col p-4 border rounded-lg transition-all"
+    :class="{
+      '!border-green ring-1 ring-green': value === modelValue && !disabled,
+      'cursor-pointer bg-white border-grey-light': !disabled,
+      'cursor-not-allowed bg-grey-light border-grey': disabled,
+    }"
     :for="id"
   >
     <div class="flex">
@@ -31,14 +35,14 @@
                 ease-out
                 shrink-0
                 bg-white
-                hover:border-grey-dark
-                group-hover:border-grey-dark
+                peer-enabled:hover:border-grey-dark
+                group-hover:peer-enabled:border-grey-dark
                 peer-focus:border-green peer-focus:ring-4
                 ring-green/40
                 peer-checked:border-green
-                peer-checked:hover:border-green-dark
-                group-hover:peer-checked:border-green-dark
-                group-hover:peer-checked:after:bg-green-dark
+                peer-enabled:peer-checked:hover:border-green-dark
+                group-hover:peer-enabled:peer-checked:border-green-dark
+                group-hover:peer-enabled:peer-checked:after:bg-green-dark
                 peer-checked:after:absolute
                 peer-checked:after:content-['']
                 peer-checked:after:w-3
@@ -49,6 +53,9 @@
                 peer-checked:after:transition-all
                 peer-checked:after:bg-green
                 peer-disabled:bg-grey-light
+                peer-disabled:border-grey
+                peer-disabled:after:bg-grey
+                peer-disabled:cursor-not-allowed
             "
       />
 

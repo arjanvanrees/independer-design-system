@@ -43,6 +43,7 @@ By default, the module registers the following components:
 - `IndExpandableFilter`
 - `IndFooter`
 - `IndFormCheckbox`
+- `IndFormCheckboxGroup`
 - `IndFormCheckboxProduct`
 - `IndFormCombobox`
 - `IndFormFieldset`
@@ -157,6 +158,36 @@ const genderOptions = [
 
 Set `energy.connectionType` to `'Elektra'` in the application when there is no
 gas connection.
+
+## Checkbox groups
+
+`IndFormCheckboxGroup` accepts an array-valued `v-model`, a shared `name`, a
+`label`, and options with unique string or boolean `value`s, `label`, and optional
+`id` and `disabled` fields. Set `disabled` to disable the whole group. The default
+slot provides help text, and `error` displays a validation message. Changing the
+options does not remove existing model values.
+
+```vue
+<template>
+  <IndFormCheckboxGroup
+    v-model="products"
+    name="products"
+    label="Welke producten wil je vergelijken?"
+    :options="[
+      { value: 'electricity', label: 'Stroom' },
+      { value: 'gas', label: 'Gas' },
+    ]"
+    :error="productsError"
+  >
+    Kies een of meer producten.
+  </IndFormCheckboxGroup>
+</template>
+
+<script setup>
+const products = ref([])
+const productsError = ref('')
+</script>
+```
 
 ## Searchable combobox
 

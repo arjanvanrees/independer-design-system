@@ -1,6 +1,7 @@
 <template>
   <label
-    class="radio group flex py-3 cursor-pointer"
+    class="radio group flex py-3"
+    :class="disabled ? 'cursor-not-allowed' : 'cursor-pointer'"
     :for="id"
   >
     <input
@@ -29,14 +30,14 @@
         ease-out
         shrink-0
         bg-white
-        hover:border-grey-dark
-        group-hover:border-grey-dark
+        peer-enabled:hover:border-grey-dark
+        group-hover:peer-enabled:border-grey-dark
         peer-focus:border-green peer-focus:ring-4
         ring-green/40
         peer-checked:border-green
-        peer-checked:hover:border-green-dark
-        group-hover:peer-checked:border-green-dark
-        group-hover:peer-checked:after:bg-green-dark
+        peer-enabled:peer-checked:hover:border-green-dark
+        group-hover:peer-enabled:peer-checked:border-green-dark
+        group-hover:peer-enabled:peer-checked:after:bg-green-dark
         peer-checked:after:absolute
         peer-checked:after:content-['']
         peer-checked:after:w-3
@@ -50,8 +51,6 @@
         peer-disabled:border-grey
         peer-disabled:after:bg-grey
         peer-disabled:cursor-not-allowed
-        peer-disabled:hover:border-grey
-        peer-disabled:hover:after:bg-grey
       "
     />
 

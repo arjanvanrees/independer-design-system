@@ -99,42 +99,72 @@
               />
             </IndFormRow>
 
-            <IndFormRadio
-              id="contact-email"
-              v-model="form.contact"
-              name="contact"
-              label="E-mail"
-              value="email"
-              advice
-              advice-label="Snelst"
-            />
+            <IndFormRow>
+              <IndFormRadio
+                id="contact-email"
+                v-model="form.contact"
+                name="contact"
+                label="E-mail"
+                value="email"
+                advice
+                advice-label="Snelst"
+              />
+  
+              <IndFormRadio
+                id="contact-phone"
+                v-model="form.contact"
+                name="contact"
+                label="Telefoon"
+                value="phone"
+              />
+            </IndFormRow>
+            
+            <IndFormRow>
+              <IndFormCheckbox
+                id="newsletter"
+                v-model="form.newsletter"
+                name="newsletter"
+                label="Stuur mij productupdates"
+                advice
+              >
+                <span class="mt-1 text-grey-dark">
+                  Handig voor wijzigingen in dekking en voorwaarden.
+                </span>
+              </IndFormCheckbox>
 
-            <IndFormRadio
-              id="contact-phone"
-              v-model="form.contact"
-              name="contact"
-              label="Telefoon"
-              value="phone"
-            />
+              <IndFormCheckbox
+                id="terms"
+                v-model="form.terms"
+                name="terms"
+                label="Ik ga akkoord met de voorwaarden"
+              />
+            </IndFormRow>
 
-            <IndFormCheckbox
-              id="newsletter"
-              v-model="form.newsletter"
-              name="newsletter"
-              label="Stuur mij productupdates"
-              advice
-            >
-              <span class="mt-1 text-grey-dark">
-                Handig voor wijzigingen in dekking en voorwaarden.
-              </span>
-            </IndFormCheckbox>
+            <IndFormRow>
+              <IndFormRadioGroup
+                name="disabled-radio"
+                label="Uitgeschakelde radio-opties"
+                model-value="selected"
+                :options="[
+                  { id: 'disabled-radio-checked', value: 'selected', label: 'Radio: geselecteerd' },
+                  { id: 'disabled-radio-unchecked', value: 'unselected', label: 'Radio: niet geselecteerd' },
+                ]"
+                disabled
+              />
+            </IndFormRow>
 
-            <IndFormCheckbox
-              id="terms"
-              v-model="form.terms"
-              name="terms"
-              label="Ik ga akkoord met de voorwaarden"
-            />
+            <IndFormRow>
+              <IndFormCheckboxGroup
+                name="disabled-checkbox"
+                label="Uitgeschakelde checkbox-opties"
+                :model-value="['selected']"
+                :options="[
+                  { id: 'disabled-checkbox-checked', value: 'selected', label: 'Checkbox: aangevinkt' },
+                  { id: 'disabled-checkbox-unchecked', value: 'unselected', label: 'Checkbox: niet aangevinkt' },
+                ]"
+                disabled
+              />
+            </IndFormRow>
 
             <div class="mt-8 flex flex-wrap items-center gap-4">
               <IndButton

@@ -1,7 +1,11 @@
 <template>
   <label
-    class="checkbox group flex flex-col p-4 cursor-pointer border border-grey-light rounded-lg transition-all hover:border-grey"
-    :class="{ '!border-green ring-1 ring-green': modelValue }"
+    class="checkbox group flex flex-col p-4 border rounded-lg transition-all"
+    :class="{
+      '!border-green ring-1 ring-green': modelValue && !disabled,
+      'cursor-pointer border-grey-light hover:border-grey': !disabled,
+      'cursor-not-allowed border-grey bg-grey-light': disabled,
+    }"
     :for="id"
   >
     <div class="flex pb-4">
